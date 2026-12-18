@@ -51,12 +51,17 @@ video:fullscreen { object-fit: contain; background: black; border-radius: 0 }
 input { flex: 1; min-width: 0; height: 4px; margin: 0 }
 time { font: 13px ui-monospace, Menlo, monospace; color: var(--text); white-space: nowrap }
 nav { display: grid; gap: clamp(18px,2vw,30px); margin-top: 4px }
-nav a { text-decoration: none; color: inherit; display: block; padding: 0 0 0 20px; border-left: 2px solid var(--line) }
+nav a { text-decoration: none; color: inherit; display: block; padding-left: 22px; position: relative }
+nav a::before, nav a::after {
+  content: ""; position: absolute; left: 0; top: 0; width: 4px; height: 100%;
+  background: var(--line); border-radius: 2px; transform-origin: top left;
+}
+nav a::after { background: var(--accent); transform: scaleY(var(--progress, 0)) }
 nav b { display: block; font-size: clamp(18px,1.5vw,21px); line-height: 1.2; font-weight: 620; letter-spacing: -.023em; margin-bottom: 7px }
 nav b::after { content: ""; display: inline-block; margin-left: 10px; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: var(--accent); vertical-align: 2px }
 nav span { display: block; color: var(--text); font-size: clamp(15px,1.2vw,16px); text-wrap: pretty }
-nav a:hover, nav a[aria-current] { color: var(--accent); border-color: currentColor }
-nav a[aria-current] { box-shadow: inset 2px 0 currentColor }
+nav a:hover, nav a[aria-current] { color: var(--accent) }
+nav a[aria-current]::before { background: color-mix(in srgb, var(--accent) 20%, var(--paper)) }
 h2 { font-size: 25px; margin-bottom: 17px; letter-spacing: -.035em; line-height: 1.2 }
 .shortcuts { margin: 45px 0 60px; gap: 48px; border-block: 1px solid var(--line); padding: 26px 0; justify-content: space-between }
 .shortcuts h2 { font-size: 19px; margin: 0; white-space: nowrap }
@@ -89,7 +94,9 @@ footer a { white-space: nowrap }
   header p { font-size: 16px }
   .gallery { display: block }
   nav { margin-top: 25px; grid-template-columns: 1fr 1fr; gap: 24px 34px }
-  nav a { padding-left: 15px }
+  nav a { padding: 14px 0 0 }
+  nav a::before, nav a::after { width: 100%; height: 4px }
+  nav a::after { transform: scaleX(var(--progress, 0)) }
   .more { grid-template-columns: 43% 51%; gap: 6% }
   .shortcuts { flex-direction: column; align-items: stretch; gap: 22px; margin-bottom: 38px }
   dl { justify-content: space-between }

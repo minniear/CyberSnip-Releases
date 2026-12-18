@@ -5,9 +5,21 @@ const seek = controls.querySelector('input')
 const clock = controls.querySelector('time')
 const expand = document.querySelector('#expand')
 const error = document.querySelector('figcaption')
-const demos = document.querySelectorAll('nav a')
-const current = () => document.querySelector('nav [aria-current]')
+const demos = Array.from(document.querySelectorAll('[data-demo]'))
+const current = () => demos.find(demo => demo.hasAttribute('aria-current'))
 const seconds = value => '0:' + String(Math.floor(value)).padStart(2, '0')
+let progressFrame
+
+function drawProgress() {
+  const fraction = video.duration > 0 ? video.currentTime / video.duration : 0
+  current().style.setProperty('--progress', String(Math.min(1, fraction)))
+}
+
+function followPlayback() {
+  cancelAnimationFrame(progressFrame)
+  drawProgress()
+  if (!video.paused && !video.ended) progressFrame = requestAnimationFrame(followPlayback)
+}
 
 function update() {
   const length = Number.isFinite(video.duration) ? video.duration : Number(current().dataset.length)
@@ -30,7 +42,31 @@ function toggle() {
   else video.pause()
 }
 
+function playDemo(demo) {
+  const previous = current()
+  if (demo !== previous) {
+    video.pause()
+    previous.removeAttribute('aria-current')
+    previous.style.removeProperty('--progress')
+    demo.setAttribute('aria-current', 'true')
+    error.hidden = true
+    video.setAttribute('aria-label', demo.querySelector('b').textContent)
+    video.setAttribute('aria-describedby', demo.dataset.demo)
+    video.poster = 'assets/' + demo.dataset.demo + '.png'
+    video.src = demo.href
+    video.load()
+  } else video.currentTime = 0
+  update()
+  start()
+}
+
 for (const type of ['play', 'pause', 'timeupdate', 'loadedmetadata', 'ended']) video.addEventListener(type, update)
+for (const type of ['playing', 'pause', 'seeked']) video.addEventListener(type, followPlayback)
+video.addEventListener('ended', () => {
+  if (!document.hidden && !navigator.connection?.saveData) {
+    playDemo(demos[(demos.indexOf(current()) + 1) % demos.length])
+  }
+})
 video.addEventListener('error', () => {
   const link = document.createElement('a')
   link.href = current().href
@@ -44,22 +80,14 @@ for (const demo of demos) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     if (video.getBoundingClientRect().top < 0) video.scrollIntoView({ block: 'center' })
-    if (demo !== current()) {
-      video.pause()
-      current().removeAttribute('aria-current')
-      demo.setAttribute('aria-current', 'true')
-      error.hidden = true
-      video.setAttribute('aria-label', demo.querySelector('b').textContent)
-      video.setAttribute('aria-describedby', demo.dataset.demo)
-      video.poster = 'assets/' + demo.dataset.demo + '.png'
-      video.src = demo.href
-      video.load()
-    } else video.currentTime = 0
-    start()
+    playDemo(demo)
   })
 }
 
-seek.addEventListener('input', () => { video.currentTime = Number(seek.value) })
+seek.addEventListener('input', () => {
+  video.currentTime = Number(seek.value)
+  drawProgress()
+})
 play.addEventListener('click', toggle)
 video.addEventListener('click', () => {
   if (!document.fullscreenElement && !video.webkitDisplayingFullscreen) toggle()
