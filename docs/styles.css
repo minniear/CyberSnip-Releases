@@ -1,0 +1,118 @@
+:root {
+  --ink: #16212b;
+  --text: #4b5964;
+  --accent: #006e64;
+  --line: #d9dfe3;
+  --paper: #fafbfc;
+  --key: white;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  accent-color: var(--accent);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f1f4f7;
+    --text: #b9c3cd;
+    --accent: #72e5d0;
+    --line: #36404a;
+    --paper: #14191e;
+    --key: #222b33;
+  }
+}
+* { box-sizing: border-box }
+body { width: min(89%, 1150px); margin: auto }
+p, h1, h2, dl, dd, figure { margin: 0 }
+a { color: var(--accent); text-underline-offset: 3px }
+button, input, video, summary { cursor: pointer }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none }
+button:hover, summary:hover { color: var(--accent) }
+:focus-visible { outline: 3px solid #4184de; outline-offset: 5px }
+header, #controls:not([hidden]), #play, .shortcuts, dl, dd, footer { display: flex; align-items: center }
+header { padding: 44px 0 38px; gap: 16px }
+header img { margin-left: -10px }
+h1 { font-size: clamp(36px, 4.1vw, 48px); line-height: 1.08; letter-spacing: -.045em }
+header p { color: var(--text); font-size: 19px; margin-top: 6px; letter-spacing: -.018em }
+.download { margin-left: auto; flex-shrink: 0; text-align: center }
+.download strong { color: var(--accent); font-size: 17px; font-weight: 620; letter-spacing: -.01em }
+.download p { font-size: 13px; margin-top: 3px; letter-spacing: 0 }
+.gallery { display: grid; grid-template-columns: minmax(0, 2.54fr) minmax(267px, 1fr); gap: 4%; align-items: start }
+video { display: block; width: 100%; height: auto; aspect-ratio: 1664/1092; border-radius: 13px; box-shadow: 0 9px 29px #14233317, 0 2px 5px #1232; background: #161920 }
+video:fullscreen { object-fit: contain; background: black; border-radius: 0 }
+#controls { gap: 18px; margin: 14px 1px 0; height: 40px }
+#play { min-width: 102px; gap: 10px; font-size: 15px; font-weight: 580 }
+#play::before { content: ""; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: currentColor }
+#play[data-playing=true]::before { width: 4px; height: 14px; border: solid currentColor; border-width: 0 4px }
+#expand { height: 36px; min-width: 28px }
+#expand svg { display: block; margin: auto }
+input { flex: 1; min-width: 0; height: 4px; margin: 0 }
+time { font: 13px ui-monospace, Menlo, monospace; color: var(--text); white-space: nowrap }
+nav { display: grid; gap: clamp(18px,2vw,30px); margin-top: 4px }
+nav a { text-decoration: none; color: inherit; display: block; padding: 0 0 0 20px; border-left: 2px solid var(--line) }
+nav b { display: block; font-size: clamp(18px,1.5vw,21px); line-height: 1.2; font-weight: 620; letter-spacing: -.023em; margin-bottom: 7px }
+nav b::after { content: ""; display: inline-block; margin-left: 10px; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: var(--accent); vertical-align: 2px }
+nav span { display: block; color: var(--text); font-size: clamp(15px,1.2vw,16px); text-wrap: pretty }
+nav a:hover, nav a[aria-current] { color: var(--accent); border-color: currentColor }
+nav a[aria-current] { box-shadow: inset 2px 0 currentColor }
+h2 { font-size: 25px; margin-bottom: 17px; letter-spacing: -.035em; line-height: 1.2 }
+.shortcuts { margin: 45px 0 60px; gap: 48px; border-block: 1px solid var(--line); padding: 26px 0; justify-content: space-between }
+.shortcuts h2 { font-size: 19px; margin: 0; white-space: nowrap }
+dl { flex: 1; justify-content: space-between; max-width: 865px; gap: 14px }
+dl div { display: flex; align-items: center; gap: 13px }
+dd { gap: 4px }
+kbd { background: var(--key); display: grid; place-items: center; font: 530 16px system-ui; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; width: 31px; height: 31px }
+.more { display: grid; grid-template-columns: 41% 49%; gap: 10% }
+.more p { color: var(--text); text-wrap: pretty }
+.more img { width: min(100%,415px); height: auto; border-radius: 3%/6%; box-shadow: 0 5px 20px #1232; margin-top: 25px }
+summary { font-weight: 570; display: flex; justify-content: space-between; gap: 20px; padding: 15px 0 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; color: var(--accent); font-size: 21px; font-weight: 400; line-height: 1 }
+details[open] summary::after { content: "−" }
+details { border-bottom: 1px solid var(--line) }
+details p { padding-bottom: 16px }
+details:first-of-type summary { padding-top: 0 }
+footer { margin: 65px 0 36px; gap: 18px; justify-content: space-between; font-size: 14px; color: var(--text) }
+footer a { white-space: nowrap }
+@media (max-width: 1160px) {
+  body { width: 93% }
+  dl div { flex-direction: column; gap: 6px }
+  .shortcuts { gap: 8% }
+  dl { justify-content: space-around }
+}
+@media (max-width: 990px) {
+  body { width: min(90%,800px) }
+  header { gap: 10px; padding: 32px 0 }
+  header img { width: 88px; height: 88px }
+  header p { font-size: 16px }
+  .gallery { display: block }
+  nav { margin-top: 25px; grid-template-columns: 1fr 1fr; gap: 24px 34px }
+  nav a { padding-left: 15px }
+  .more { grid-template-columns: 43% 51%; gap: 6% }
+  .shortcuts { flex-direction: column; align-items: stretch; gap: 22px; margin-bottom: 38px }
+  dl { justify-content: space-between }
+}
+@media (max-width: 670px) {
+  header { flex-wrap: wrap; padding: 24px 0; gap: 18px 9px }
+  header img { width: 76px; height: 76px; margin-left: -7px }
+  header > div:first-of-type { flex: 1 }
+  header p { line-height: 1.25; margin-top: 4px }
+  h1 { font-size: 32px }
+  .download { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left }
+  .download strong { font-size: 15px }
+  .download p { margin-top: 0; font-size: 12px; max-width: 111px; text-wrap: balance }
+  video { border-radius: 8px }
+  #controls { gap: 10px; margin-top: 7px }
+  #play { min-width: 90px; font-size: 14px; gap: 6px }
+  time { font-size: 11px }
+  nav { grid-template-columns: 1fr; gap: 20px; margin: 17px 0 0 }
+  nav b { margin-bottom: 4px }
+  .more { display: grid; grid-template-columns: 1fr; gap: 35px }
+  dl { display: grid; gap: 13px }
+  dl div { flex-direction: row; justify-content: space-between }
+  footer { display: grid; margin-top: 33px }
+}
+@media (max-width: 355px) {
+  .download strong { font-size: 14px }
+
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>CyberSnip — Screenshots for technical reports on Mac</title>
+  <meta name="description" content="Cut rows from terminal output, hide sensitive values and mark up HTTP traffic right where you capture it. Copy or drag a PNG straight into your report.">
+  <meta property="og:title" content="CyberSnip for Mac">
+  <meta property="og:description" content="Capture and annotate evidence for technical reports on macOS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://minniear.github.io/CyberSnip-Releases/">
+  <meta property="og:image" content="https://minniear.github.io/CyberSnip-Releases/assets/steps.png">
+  <meta property="og:image:alt" content="CyberSnip highlighting two dates in a terminal with steps and arrows.">
+  <link rel="icon" href="assets/cybersnip.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="assets/cybersnip.png" alt="" width="108" height="108">
+    <div>
+      <h1>CyberSnip</h1>
+      <p>Screenshot capture and markup for technical reports.</p>
+    </div>
+    <div class="download">
+      <strong>Download coming soon</strong>
+      <p>Apple silicon · macOS 15 or later</p>
+    </div>
+  </header>
+  <main>
+    <section class="gallery" aria-label="CyberSnip in action">
+      <figure>
+        <video width="1664" height="1092" controls muted playsinline preload="none" poster="assets/steps.png" src="assets/steps.mp4" aria-label="Number the steps" aria-describedby="steps"></video>
+        <div id="controls" hidden>
+          <button type="button" id="play"><span>Play demo</span></button>
+          <input type="range" aria-label="Video position" min="0" max="24" value="0" step="0.05">
+          <time>0:00 / 0:24</time>
+          <button type="button" id="expand" aria-label="Full screen" title="Full screen">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </button>
+        </div>
+        <figcaption hidden role="status"></figcaption>
+      </figure>
+      <nav aria-label="Choose a demo">
+        <a href="assets/steps.mp4" data-demo="steps" data-length="24" aria-current="true">
+          <b>Number the steps</b>
+          <span id="steps">Compare two dates in a terminal. Place numbered markers, adjust the arrow width and paste the result into a finding.</span>
+        </a>
+        <a href="assets/cleanup.mp4" data-demo="cleanup" data-length="22">
+          <b>Trim a terminal log</b>
+          <span id="cleanup">Cut out three lines, cover a password and draw a box around the failed check. Do it all in the capture toolbar.</span>
+        </a>
+        <a href="assets/http.mp4" data-demo="http" data-length="22">
+          <b>Highlight HTTP traffic</b>
+          <span id="http">Hide a reviewer’s name and point out the request path and cache policy in a side-by-side HTTP view.</span>
+        </a>
+        <a href="assets/clipboard.mp4" data-demo="clipboard" data-length="19">
+          <b>Drop a PNG into a report</b>
+          <span id="clipboard">Copy an image from a page, edit it in CyberSnip and drag it straight into a browser upload field. Skip the trip through Finder.</span>
+        </a>
+      </nav>
+    </section>
+    <section class="shortcuts" aria-labelledby="keys">
+      <h2 id="keys">Global shortcuts</h2>
+      <dl>
+        <div><dt>Capture an area</dt><dd aria-label="Control Option 4"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>4</kbd></dd></div>
+        <div><dt>Capture a display</dt><dd aria-label="Control Option 3"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>3</kbd></dd></div>
+        <div><dt>Edit from clipboard</dt><dd aria-label="Control Option V"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>V</kbd></dd></div>
+      </dl>
+    </section>
+    <div class="more">
+      <section>
+        <h2>Installing CyberSnip</h2>
+        <p>The Mac download is coming soon. Once it’s available, open the disk image and drag CyberSnip to Applications. Launch it there to use the menu bar shortcuts.</p>
+        <img src="assets/install.png" alt="Finder showing the CyberSnip app and the Applications folder." width="1152" height="592" loading="lazy">
+      </section>
+      <section>
+        <h2>Working with screenshots</h2>
+        <details open>
+          <summary>Can I edit right on the screen?</summary>
+          <p>Press <strong>⌃⌥4</strong> and drag to capture an area. Pick a tool to see its options. Use <strong>H</strong> to cut rows or <strong>W</strong> for columns. Drag across the strip, press <strong>⏎</strong> and copy with <strong>⌘C</strong>.</p>
+        </details>
+        <details>
+          <summary>How do I edit a batch of images?</summary>
+          <p>Paste or open an image in the full editor. CyberSnip remembers the last save folder and suggests the next filename for that folder. You can change the naming pattern in Settings.</p>
+        </details>
+        <details>
+          <summary>What happens to redacted text?</summary>
+          <p>Solid fill and generated mosaic replace the covered pixels in the exported image. Check the edges before sharing. The original file stays intact unless you save over it.</p>
+        </details>
+        <details>
+          <summary>Where do my screenshots go?</summary>
+          <p>CyberSnip edits on your Mac. It doesn’t upload screenshots. Copy uses the system clipboard. Drag PNG creates a temporary file for the receiving app or site. CyberSnip removes completed drops after 24 hours or on its next launch.</p>
+          <p>Screen Recording permission enables area and display captures. You can open, paste and edit existing images without granting it.</p>
+        </details>
+        <details>
+          <summary>How do updates work?</summary>
+          <p>The release build will check GitHub daily for signed updates and ask before installing by default. GitHub receives connection details such as your IP address and app version. You can turn off automatic checks in Settings and use Check for Updates from the app menu.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <span>These scripted demos use CyberSnip with fictional data and sample reports.</span>
+    <a href="https://github.com/minniear/CyberSnip-Releases/releases">Release updates on GitHub ↗</a>
+  </footer>
+</body>
+</html>
