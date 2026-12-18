@@ -6,4 +6,4 @@ Capture screenshots, trim terminal output, hide sensitive details and add number
 
 Requires Apple silicon and macOS 15 or later. Open the notarized disk image, drag CyberSnip to Applications and launch it there.
 
-The app checks for signed updates daily. Choose automatic installation in Settings or use **Check for Updates…** from the app menu. Versions earlier than 0.3.0 need one manual upgrade.
+By default, CyberSnip checks daily for signed updates, downloads them in the background and installs them when you quit the app. You can change either option in **Settings → Software updates** or choose **Check for Updates…** from the app menu.
