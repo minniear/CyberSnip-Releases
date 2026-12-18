@@ -35,8 +35,10 @@ header img { margin-left: -10px }
 h1 { font-size: clamp(36px, 4.1vw, 48px); line-height: 1.08; letter-spacing: -.045em }
 header p { color: var(--text); font-size: 19px; margin-top: 6px; letter-spacing: -.018em }
 .download { margin-left: auto; flex-shrink: 0; text-align: center }
-.download strong { color: var(--accent); font-size: 17px; font-weight: 620; letter-spacing: -.01em }
-.download p { font-size: 13px; margin-top: 3px; letter-spacing: 0 }
+.download-button { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px; color: var(--paper); background: var(--accent); font-size: 17px; font-weight: 610; border-radius: 10px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap }
+.download-button:hover { filter: brightness(1.1) }
+.download-button:active { transform: translateY(1px) }
+.download p { font-size: 13px; margin-top: 8px; letter-spacing: 0 }
 .gallery { display: grid; grid-template-columns: minmax(0, 2.54fr) minmax(267px, 1fr); gap: 4%; align-items: start }
 video { display: block; width: 100%; height: auto; aspect-ratio: 1664/1092; border-radius: 13px; box-shadow: 0 9px 29px #14233317, 0 2px 5px #1232; background: #161920 }
 video:fullscreen { object-fit: contain; background: black; border-radius: 0 }
@@ -99,7 +101,7 @@ footer a { white-space: nowrap }
   header p { line-height: 1.25; margin-top: 4px }
   h1 { font-size: 32px }
   .download { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left }
-  .download strong { font-size: 15px }
+  .download-button { font-size: 15px; padding: 11px 16px; gap: 6px }
   .download p { margin-top: 0; font-size: 12px; max-width: 111px; text-wrap: balance }
   video { border-radius: 8px }
   #controls { gap: 10px; margin-top: 7px }
@@ -113,6 +115,7 @@ footer a { white-space: nowrap }
   footer { display: grid; margin-top: 33px }
 }
 @media (max-width: 355px) {
-  .download strong { font-size: 14px }
+  .download-button { font-size: 14px; padding-inline: 12px }
+  .download-button svg { display: none }
 
 }

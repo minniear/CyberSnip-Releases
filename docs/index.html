@@ -11,9 +11,9 @@
   <meta property="og:title" content="CyberSnip for Mac">
   <meta property="og:description" content="Capture and annotate evidence for technical reports on macOS.">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://minniear.github.io/">
-  <meta property="og:url" content="https://minniear.github.io/">
-  <meta property="og:image" content="https://minniear.github.io/assets/steps.png">
+  <link rel="canonical" href="https://minniear.github.io/CyberSnip-Releases/">
+  <meta property="og:url" content="https://minniear.github.io/CyberSnip-Releases/">
+  <meta property="og:image" content="https://minniear.github.io/CyberSnip-Releases/assets/steps.png">
   <meta property="og:image:alt" content="CyberSnip highlighting two dates in a terminal with steps and arrows.">
   <link rel="icon" href="assets/cybersnip.png">
   <link rel="stylesheet" href="styles.css">
@@ -27,8 +27,11 @@
       <p>Screenshot capture and markup for technical reports.</p>
     </div>
     <div class="download">
-      <strong>Download coming soon</strong>
-      <p>Apple silicon · macOS 15 or later</p>
+      <a href="https://github.com/minniear/CyberSnip-Releases/releases/latest/download/CyberSnip.dmg" class="download-button" aria-describedby="requirements">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4c0 1 .7 2 2 2h12c1.3 0 2-.8 2-2v-4"/></svg>
+        Download for Mac
+      </a>
+      <p id="requirements">Apple silicon · macOS 15 or later</p>
     </div>
   </header>
   <main>
@@ -75,7 +78,7 @@
     <div class="more">
       <section>
         <h2>Installing CyberSnip</h2>
-        <p>The Mac download is coming soon. Once it’s available, open the disk image and drag CyberSnip to Applications. Launch it there to use the menu bar shortcuts.</p>
+        <p>Open <strong>CyberSnip.dmg</strong> and drag CyberSnip to Applications. Launch it there. The first time you capture a screen, macOS will ask for screen recording access.</p>
         <img src="assets/install.png" alt="Finder showing the CyberSnip app and the Applications folder." width="1152" height="592" loading="lazy">
       </section>
       <section>
@@ -99,12 +102,14 @@
         </details>
         <details>
           <summary>How do updates work?</summary>
-          <p>The release build will check GitHub daily for signed updates and ask before installing by default. GitHub receives connection details such as your IP address and app version. You can turn off automatic checks in Settings and use Check for Updates from the app menu.</p>
+          <p>CyberSnip checks GitHub daily for signed updates and asks before installing. For hands-off updates, enable <strong>Download and install updates automatically</strong> in Settings. You can also turn off daily checks and choose <strong>Check for Updates…</strong> from the CyberSnip menu.</p>
+          <p>Update requests include connection details such as your IP address and app version. Screenshots and clipboard contents stay out of these requests.</p>
         </details>
       </section>
     </div>
   </main>
   <footer>
+    <a href="https://minniear.github.io/">Luke Minniear</a>
     <span>These scripted demos use CyberSnip with fictional data and sample reports.</span>
     <a href="https://github.com/minniear/CyberSnip-Releases/releases">Release updates on GitHub ↗</a>
   </footer>
