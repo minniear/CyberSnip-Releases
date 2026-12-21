@@ -9,12 +9,12 @@
   <title>CyberSnip — Screenshots for technical reports on Mac</title>
   <meta name="description" content="Cut rows from terminal output, hide sensitive values and mark up HTTP traffic right where you capture it. Copy or drag a PNG straight into your report.">
   <meta property="og:title" content="CyberSnip for Mac">
-  <meta property="og:description" content="Capture and annotate evidence for technical reports on macOS.">
+  <meta property="og:description" content="Label an arrow as you draw it, hide sensitive details and save numbered screenshots for your report.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://minniear.github.io/CyberSnip-Releases/">
   <meta property="og:url" content="https://minniear.github.io/CyberSnip-Releases/">
-  <meta property="og:image" content="https://minniear.github.io/CyberSnip-Releases/assets/steps.png">
-  <meta property="og:image:alt" content="CyberSnip highlighting two dates in a terminal with steps and arrows.">
+  <meta property="og:image" content="https://minniear.github.io/CyberSnip-Releases/assets/whats-new-040.png">
+  <meta property="og:image:alt" content="A labeled arrow points to a backup retention period that falls 23 days short of policy.">
   <link rel="icon" href="assets/cybersnip.png">
   <link rel="stylesheet" href="styles.css">
   <script src="player.js" defer></script>
@@ -37,11 +37,11 @@
   <main>
     <section class="gallery" aria-label="CyberSnip in action">
       <figure>
-        <video width="1664" height="1092" controls muted playsinline preload="none" poster="assets/steps.png" src="assets/steps.mp4" aria-label="Number the steps" aria-describedby="steps"></video>
+        <video width="1664" height="1092" controls muted playsinline preload="none" poster="assets/whats-new-040.png" src="assets/whats-new-040.mp4" aria-label="What’s new in 0.4" aria-describedby="whats-new-040"></video>
         <div id="controls" hidden>
           <button type="button" id="play"><span>Play demo</span></button>
-          <input type="range" aria-label="Video position" min="0" max="24" value="0" step="0.05">
-          <time>0:00 / 0:24</time>
+          <input type="range" aria-label="Video position" min="0" max="30.6" value="0" step="0.05">
+          <time>0:00 / 0:31</time>
           <button type="button" id="expand" aria-label="Full screen" title="Full screen">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
           </button>
@@ -49,21 +49,25 @@
         <figcaption hidden role="status"></figcaption>
       </figure>
       <nav aria-label="Choose a demo">
-        <a href="assets/steps.mp4" data-demo="steps" data-length="24" aria-current="true">
+        <a href="assets/whats-new-040.mp4" data-demo="whats-new-040" data-length="30.6" aria-current="true">
+          <b>What’s new in 0.4</b>
+          <span id="whats-new-040">Label an arrow, choose a save folder and build a filename that numbers each capture.</span>
+        </a>
+        <a href="assets/steps.mp4" data-demo="steps" data-length="24">
           <b>Number the steps</b>
-          <span id="steps">Compare two dates in a terminal. Place numbered markers, adjust the arrow width and paste the result into a finding.</span>
+          <span id="steps">Mark two dates in a terminal and paste the comparison into a finding.</span>
         </a>
         <a href="assets/cleanup.mp4" data-demo="cleanup" data-length="22">
           <b>Trim a terminal log</b>
-          <span id="cleanup">Cut out three lines, cover a password and draw a box around the failed check. Do it all in the capture toolbar.</span>
+          <span id="cleanup">Cut rows, cover a password and draw a box around the failed check.</span>
         </a>
         <a href="assets/http.mp4" data-demo="http" data-length="22">
           <b>Highlight HTTP traffic</b>
-          <span id="http">Hide a reviewer’s name and point out the request path and cache policy in a side-by-side HTTP view.</span>
+          <span id="http">Hide a name and point out the request path and the response’s cache policy.</span>
         </a>
         <a href="assets/clipboard.mp4" data-demo="clipboard" data-length="19">
           <b>Drop a PNG into a report</b>
-          <span id="clipboard">Copy an image from a page, edit it in CyberSnip and drag it straight into a browser upload field. Skip the trip through Finder.</span>
+          <span id="clipboard">Copy an image, edit it and drag it straight into a browser upload field.</span>
         </a>
       </nav>
     </section>
@@ -85,11 +89,13 @@
         <h2>Working with screenshots</h2>
         <details open>
           <summary>Can I edit right on the screen?</summary>
-          <p>Press <strong>⌃⌥4</strong> and drag to capture an area. Pick a tool to see its options. Use <strong>H</strong> to cut rows or <strong>W</strong> for columns. Drag across the strip, press <strong>⏎</strong> and copy with <strong>⌘C</strong>.</p>
+          <p>Press <strong>⌃⌥4</strong> and drag to capture an area. Use <strong>L</strong> to draw a labeled arrow. Drag from the label toward the detail you want to highlight, then type. Press <strong>⌘⏎</strong> to finish. The arrow and label move together.</p>
+          <p>Use <strong>H</strong> to cut rows or <strong>W</strong> for columns. Drag across the strip, press <strong>⏎</strong> and copy with <strong>⌘C</strong>.</p>
         </details>
         <details>
           <summary>How do I edit a batch of images?</summary>
-          <p>Paste or open an image in the full editor. CyberSnip remembers the last save folder and suggests the next filename for that folder. You can change the naming pattern in Settings.</p>
+          <p>In <strong>Settings → Save</strong>, choose a folder for new captures and pasted images. Click a component to insert it at the cursor in the filename template. Use <strong>{seq}</strong> to number images separately in each folder.</p>
+          <p>Press <strong>⌘S</strong> to save. CyberSnip briefly shows the saved path. Without a folder set, you’ll pick a destination for each new image. For files opened from disk, choose whether to update the original or save a copy beside it.</p>
         </details>
         <details>
           <summary>What happens to redacted text?</summary>
@@ -103,7 +109,7 @@
         <details>
           <summary>How do updates work?</summary>
           <p>By default, CyberSnip checks GitHub daily for signed updates, downloads them in the background and installs them when you quit the app.</p>
-          <p>To review updates before installing, turn off <strong>Download and install updates automatically</strong> in Settings. You can also turn off daily checks and use <strong>Check for Updates…</strong> from the CyberSnip menu.</p>
+          <p>To review updates before installing, turn off <strong>Download and install updates automatically</strong> in <strong>Settings → General</strong>. You can also turn off daily checks and use <strong>Check for Updates…</strong> from the CyberSnip menu.</p>
           <p>Update requests include connection details such as your IP address and app version. Screenshots and clipboard contents stay out of these requests.</p>
         </details>
       </section>
